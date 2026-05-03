@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Page Summarizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">✦</div>
+      <h1>Page Summarizer</h1>
+    </div>
+    <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <section class="page-info">
+    <div class="page-title" id="pageTitle">Loading…</div>
+    <div class="page-url" id="pageUrl"></div>
+  </section>
+
+  <section class="controls">
+    <label class="mode">
+      <input type="checkbox" id="briefMode" />
+      <span>3-bullet brief</span>
+    </label>
+    <label class="mode">
+      <input type="checkbox" id="highlightToggle" checked />
+      <span>Highlight on page</span>
+    </label>
+  </section>
+
+  <div class="actions">
+    <button id="summarizeBtn" class="primary">Summarize Page</button>
+    <button id="resetBtn" class="ghost" title="Clear summary">Reset</button>
+  </div>
+
+  <div id="status" class="status" hidden></div>
+
+  <main id="output" class="output" hidden>
+    <section class="meta">
+      <span class="chip" id="readingTime">— min read</span>
+      <span class="chip" id="wordCount">— words</span>
+      <button id="copyBtn" class="ghost small">Copy</button>
+    </section>
+
+    <section>
+      <h2>Summary</h2>
+      <ul id="bullets"></ul>
+    </section>
+
+    <section>
+      <h2>Key insights</h2>
+      <ul id="insights"></ul>
+    </section>
+
+    <section id="phrasesWrap" hidden>
+      <h2>Highlighted phrases</h2>
+      <div id="phrases" class="tags"></div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <span>Powered by Lovable AI</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
