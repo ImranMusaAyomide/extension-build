@@ -35,8 +35,8 @@ That's it — no API keys to configure, no accounts to create.
      │       structured JSON   └────────────────┘                    │
      │ chrome.scripting.executeScript                                ▼
      ▼                                                       ┌──────────────┐
-┌──────────────┐                                             │ Lovable AI   │
-│ Content Script│  extracts text + highlights phrases        │  Gateway     │
+┌──────────────┐                                             │ AI Gateway   │
+│ Content Script│  extracts text + highlights phrases        │             │
 └──────────────┘                                             └──────────────┘
 ```
 
@@ -48,14 +48,14 @@ That's it — no API keys to configure, no accounts to create.
 | `popup.html/.css/.js` | UI: page info, controls, summary rendering, theme toggle, copy, reset. |
 | `background.js` | Service worker: receives messages, validates input, applies rate limiting, calls the edge function. **Only place that talks to the network.** |
 | `content.js` | Injected on demand: extracts main content via heuristic scoring, performs in-page highlighting using a `TreeWalker` and `<mark>` wrapping. |
-| `supabase/functions/summarize/index.ts` | Edge function: receives content, calls Lovable AI Gateway with a tool-calling schema for guaranteed structured output, returns JSON. |
+| `supabase/functions/summarize/index.ts` | Edge function: receives content, calls AI Gateway with a tool-calling schema for guaranteed structured output, returns JSON. |
 
 ## AI integration
 
 The extension never calls an AI provider directly. The background service worker `POST`s the extracted page content to a serverless edge function. That function:
 
-1. Reads the API key from a server-side environment variable (`LOVABLE_API_KEY`).
-2. Calls the Lovable AI Gateway (`google/gemini-2.5-flash`) with a forced tool call (`return_summary`) so the response is always structured JSON with `bullets`, `insights`, `reading_time_minutes`, and `key_phrases`.
+1. Reads the API key from a server-side environment variable.
+2. Calls the AI Gateway with a forced tool call (`return_summary`) so the response is always structured JSON with `bullets`, `insights`, `reading_time_minutes`, and `key_phrases`.
 3. Maps gateway errors (429 rate limit, 402 credits) to user-friendly messages.
 
 **Why tool calling?** It eliminates JSON parsing errors and guarantees the schema the popup expects.

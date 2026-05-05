@@ -11,7 +11,7 @@ const features = [
 ];
 
 const steps = [
-  { n: "1", title: "Download the ZIP", desc: "Grab the packaged extension below." },
+  { n: "1", title: "Download the archive", desc: "Grab the packaged extension below." },
   { n: "2", title: "Unzip the file", desc: "Extract it to any folder you'll keep around." },
   { n: "3", title: "Open chrome://extensions", desc: "Works in Chrome, Edge, Brave, Arc, Opera." },
   { n: "4", title: "Enable Developer mode", desc: "Toggle in the top-right of the extensions page." },
@@ -23,7 +23,7 @@ const Index = () => {
 
   const downloadZip = () => {
     setDownloading(true);
-    fetch("/ai-page-summarizer.zip")
+    fetch("/ai-page-summarizer.tar.gz")
       .then((res) => {
         if (!res.ok) throw new Error(`Download failed: ${res.status}`);
         return res.blob();
@@ -31,7 +31,7 @@ const Index = () => {
       .then((blob) => {
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "ai-page-summarizer.zip";
+        a.download = "ai-page-summarizer.tar.gz";
         a.click();
         URL.revokeObjectURL(a.href);
       })
@@ -69,7 +69,7 @@ const Index = () => {
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
-              {downloading ? "Preparing…" : "Download Extension (.zip)"}
+              {downloading ? "Preparing…" : "Download Extension (.tar.gz)"}
             </button>
             <a
               href="#install"
@@ -167,10 +167,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-        Built with Lovable Cloud
-      </footer>
     </div>
   );
 };
